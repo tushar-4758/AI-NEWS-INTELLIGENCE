@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">
+        AI Generated Summary
+    </h3>
+
+    <div class="alert alert-success">
+
+        {{ summary }}
+
+    </div>
+
+    <hr>
+
+    <h5>
+        Original Article
+    </h5>
+
+    <div class="border rounded p-3">
+
+        {{ article }}
+
+    </div>
+
+    <br>
+
+    <a
+        href="/"
+        class="btn btn-dark">
+
+        Analyze Another News
+
+    </a>
+
+</div>
+
+{% endblock %}

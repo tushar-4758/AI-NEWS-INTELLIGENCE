@@ -1,0 +1,19 @@
+body{
+    background:#f5f7fa;
+}
+
+.card{
+    border-radius:18px;
+}
+
+textarea{
+    resize:none;
+}
+
+.navbar{
+    padding:18px;
+}
+
+.btn{
+    border-radius:10px;
+}
