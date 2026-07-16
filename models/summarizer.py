@@ -1,18 +1,25 @@
 from transformers import pipeline
 
+# Summarization model
 summarizer = pipeline(
     "summarization",
-   model="sshleifer/distilbart-cnn-12-6"
+    model="sshleifer/distilbart-cnn-12-6"
 )
 
-def generate_summary(article):
+# Question Answering model
+qa_pipeline = pipeline(
+    "question-answering",
+    model="distilbert-base-cased-distilled-squad"
+)
 
+
+def generate_summary(article):
     article = article.strip()
 
     if len(article) < 100:
         return "Article is too short to summarize."
 
-    # Limit article length (approx. 900 words)
+    # Limit article length
     words = article.split()
     article = " ".join(words[:900])
 
@@ -25,3 +32,16 @@ def generate_summary(article):
     )
 
     return summary[0]["summary_text"]
+
+
+def ask_question(context, question):
+    try:
+        result = qa_pipeline(
+            question=question,
+            context=context
+        )
+
+        return result["answer"]
+
+    except Exception as e:
+        return f"Unable to answer the question. ({e})"

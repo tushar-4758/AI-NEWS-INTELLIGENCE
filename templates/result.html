@@ -9,31 +9,53 @@
     </h3>
 
     <div class="alert alert-success">
-
         {{ summary }}
-
     </div>
 
     <hr>
 
-    <h5>
-        Original Article
-    </h5>
+    <h5>Original Article</h5>
 
-    <div class="border rounded p-3">
-
+    <div class="border rounded p-3 mb-4">
         {{ article }}
-
     </div>
 
-    <br>
+    <!-- Ask AI Section -->
+    <h4 class="mb-3">🤖 Ask AI About This Article</h4>
 
-    <a
-        href="/"
-        class="btn btn-dark">
+    <form action="/analyze" method="POST">
 
+        <!-- Send article again -->
+        <input type="hidden" name="article" value="{{ article }}">
+
+        <div class="mb-3">
+            <input
+                type="text"
+                class="form-control"
+                name="question"
+                placeholder="Example: What is this article about?"
+                required>
+        </div>
+
+        <button class="btn btn-primary">
+            Ask AI
+        </button>
+
+    </form>
+
+    {% if answer %}
+
+    <div class="alert alert-info mt-4">
+        <h5>AI Answer</h5>
+        {{ answer }}
+    </div>
+
+    {% endif %}
+
+    <hr>
+
+    <a href="/" class="btn btn-dark">
         Analyze Another News
-
     </a>
 
 </div>

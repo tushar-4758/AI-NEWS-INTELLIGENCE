@@ -31,3 +31,25 @@
 </div>
 
 {% endblock %}
+<hr>
+
+<h3>🤖 Ask AI About This Article</h3>
+
+<input
+    type="text"
+    name="question"
+    placeholder="Ask any question about the article..."
+    class="form-control">
+
+<br>
+
+<button class="btn btn-success">
+    Ask AI
+</button>
+
+{% if answer %}
+<div class="alert alert-info mt-3">
+    <strong>Answer:</strong><br>
+    {{ answer }}
+</div>
+{% endif %}
